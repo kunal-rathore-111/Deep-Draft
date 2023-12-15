@@ -35,8 +35,8 @@ export default class Nav extends React.Component {
       <nav className="w-full backdrop-blur-sm border-b sticky top-0 z-50" style={{ backgroundColor: 'rgba(245, 242, 237, 0.8)', borderColor: '#d6d3d1' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4  flex items-center justify-between">
           {/* Logo */}
-          <div className="flex items-center gap-3 lg:gap-4 cursor-pointer group" onClick={() => this.onClick('landing')}>
-            <div className="h-4 w-4 md:h-6 md:w-6 lg:h-8 lg:w-8 flex items-center justify-center">
+          <div className="flex items-center gap-3 lg:gap-3.5 cursor-pointer group" onClick={() => this.onClick('landing')}>
+            <div className="h-6 w-6 md:h-8 md:w-8 flex items-center justify-center">
               <img src="/logo.png" alt="Logo" />
             </div>
             <span className="text-lg sm:text-xl italic transition-opacity group-hover:opacity-70 " style={{ color: '#2D2D2D' }}>
