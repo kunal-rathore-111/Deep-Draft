@@ -18,7 +18,7 @@ app.use(express.json());
 // CORS before routes
 const allowedOrigins = [
     process.env.FRONTEND_ORIGIN || "https://minor-deploy.vercel.app",
-    "http://localhost:5173"
+    "http://localhost:5173", "https://deepdraft.kunalrathore.in"
 ];
 app.use(cors({
     origin: (origin, cb) => !origin || allowedOrigins.includes(origin) ? cb(null, true) : cb(new Error("Not allowed by CORS")),
