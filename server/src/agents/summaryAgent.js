@@ -1,4 +1,4 @@
-const githubClient = require("./githubClient");
+const aiClient = require("./aiClient");
 
 async function summaryAgent(searchAgentAns, query) {
 
@@ -40,7 +40,8 @@ async function summaryAgent(searchAgentAns, query) {
         Papers: ${dataInString}
         `
 
-    if (!process.env.GITHUB_TOKEN) {
+    if (!process.env.OPENROUTER_API) {
+        console.error("OPENROUTER_API not found")
         return {
             answer: '',
             papers: [],
@@ -57,16 +58,15 @@ async function summaryAgent(searchAgentAns, query) {
             }
         ];
 
-        const output = await githubClient.generateContent(messages);
-        console.log("GitHub Models API response received");
+        const output = await aiClient.generateContent(messages);
+        console.log("AI Model API response received");
 
         if (!output || output.trim() === '') {
-            console.error("Empty output from GitHub Models.");
+            console.error("Empty output from AI Model.");
             throw new Error("Model returned empty response.");
         }
 
         console.log("summaryAgent executed successfully");
-
         return output;
     } catch (e) {
         console.error("Error in summaryAgent:", e.message);
