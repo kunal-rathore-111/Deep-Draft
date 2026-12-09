@@ -1,4 +1,4 @@
-const githubClient = require("./githubClient");
+const aiClient = require("./aiClient");
 
 const returnRawHtml = require("../utils/rawHtml");
 
@@ -46,11 +46,11 @@ async function generateHtml(conversation) {
       }
     ];
 
-    const html = await githubClient.generateContent(messages);
-    console.log("htmlagent executed successfully with GitHub Models");
+    const html = await aiClient.generateContent(messages);
+    console.log("htmlagent executed successfully with AI Model");
 
     if (!html || html.trim() === '') {
-      console.error("Empty output from GitHub Models.");
+      console.error("Empty output from AI Model.");
       throw new Error("Model returned empty HTML response.");
     }
 
